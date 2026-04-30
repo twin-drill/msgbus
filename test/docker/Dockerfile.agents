@@ -1,0 +1,8 @@
+# Single-stage: needs Go toolchain + make + source to run make install-agents
+FROM golang:1.26-alpine
+RUN apk add --no-cache bash make
+WORKDIR /src
+COPY . .
+RUN go build -o /usr/local/bin/msgbus .
+COPY test/docker/agents.sh /scripts/agents.sh
+RUN chmod +x /scripts/agents.sh

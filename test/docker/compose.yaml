@@ -1,0 +1,73 @@
+services:
+  producer:
+    build:
+      context: ../..
+      dockerfile: test/docker/Dockerfile
+    environment:
+      MSGBUS_DATA_DIR: /bus
+    volumes:
+      - bus-vol:/bus
+      - coord-vol:/coord
+    network_mode: "none"
+    command: ["/scripts/producer.sh"]
+
+  consumer:
+    build:
+      context: ../..
+      dockerfile: test/docker/Dockerfile
+    environment:
+      MSGBUS_DATA_DIR: /bus
+    volumes:
+      - bus-vol:/bus
+      - coord-vol:/coord
+    network_mode: "none"
+    command: ["/scripts/consumer.sh"]
+
+  stress:
+    build:
+      context: ../..
+      dockerfile: test/docker/Dockerfile
+    environment:
+      MSGBUS_DATA_DIR: /bus
+    volumes:
+      - stress-vol:/bus
+    network_mode: "none"
+    command: ["/scripts/stress.sh"]
+
+  wait-sender:
+    build:
+      context: ../..
+      dockerfile: test/docker/Dockerfile
+    environment:
+      MSGBUS_DATA_DIR: /bus
+    volumes:
+      - wait-bus-vol:/bus
+      - wait-coord-vol:/coord
+    network_mode: "none"
+    command: ["/scripts/wait-sender.sh"]
+
+  wait-receiver:
+    build:
+      context: ../..
+      dockerfile: test/docker/Dockerfile
+    environment:
+      MSGBUS_DATA_DIR: /bus
+    volumes:
+      - wait-bus-vol:/bus
+      - wait-coord-vol:/coord
+    network_mode: "none"
+    command: ["/scripts/wait-receiver.sh"]
+
+  agents:
+    build:
+      context: ../..
+      dockerfile: test/docker/Dockerfile.agents
+    network_mode: "none"
+    command: ["/scripts/agents.sh"]
+
+volumes:
+  bus-vol:
+  coord-vol:
+  stress-vol:
+  wait-bus-vol:
+  wait-coord-vol:
